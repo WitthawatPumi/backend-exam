@@ -20,10 +20,10 @@ class ClassroomListCreateView(generics.ListCreateAPIView):
 
 class ClassroomRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
     """
-    GET    /api/v1/classrooms/<id>/  — รายละเอียดห้องเรียน (พร้อมรายชื่อครูและนักเรียน)
-    PUT    /api/v1/classrooms/<id>/  — แก้ไขห้องเรียน (ทั้งหมด)
-    PATCH  /api/v1/classrooms/<id>/  — แก้ไขห้องเรียน (บางส่วน)
-    DELETE /api/v1/classrooms/<id>/  — ลบห้องเรียน
+    GET    /api/classrooms/<id>/  — รายละเอียดห้องเรียน (พร้อมรายชื่อครูและนักเรียน)
+    PUT    /api/classrooms/<id>/  — แก้ไขห้องเรียน (ทั้งหมด)
+    PATCH  /api/classrooms/<id>/  — แก้ไขห้องเรียน (บางส่วน)
+    DELETE /api/classrooms/<id>/  — ลบห้องเรียน
     """
 
     queryset = Classroom.objects.select_related('school').prefetch_related(

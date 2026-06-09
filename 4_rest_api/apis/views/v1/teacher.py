@@ -8,8 +8,8 @@ from apis.filters import TeacherFilter
 
 class TeacherListCreateView(generics.ListCreateAPIView):
     """
-    GET  /api/v1/teachers/          — รายการครู (filter: school, classroom, first_name, last_name, gender)
-    POST /api/v1/teachers/          — สร้างครู
+    GET  /api/teachers/          — รายการครู (filter: school, classroom, first_name, last_name, gender)
+    POST /api/teachers/          — สร้างครู
     """
 
     queryset = Teacher.objects.select_related('school').prefetch_related('classrooms').all()
@@ -24,10 +24,10 @@ class TeacherListCreateView(generics.ListCreateAPIView):
 
 class TeacherRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
     """
-    GET    /api/v1/teachers/<id>/    — รายละเอียดครู (พร้อมรายชื่อห้องเรียนที่สอน)
-    PUT    /api/v1/teachers/<id>/    — แก้ไขครู (ทั้งหมด)
-    PATCH  /api/v1/teachers/<id>/    — แก้ไขครู (บางส่วน)
-    DELETE /api/v1/teachers/<id>/    — ลบครู
+    GET    /api/teachers/<id>/    — รายละเอียดครู (พร้อมรายชื่อห้องเรียนที่สอน)
+    PUT    /api/teachers/<id>/    — แก้ไขครู (ทั้งหมด)
+    PATCH  /api/teachers/<id>/    — แก้ไขครู (บางส่วน)
+    DELETE /api/teachers/<id>/    — ลบครู
     """
 
     queryset = Teacher.objects.select_related('school').prefetch_related(
