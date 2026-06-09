@@ -1,11 +1,31 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
+from django.urls import path
+from apis.views.v1 import (
+    SchoolListCreateView,
+    SchoolRetrieveUpdateDestroyView,
+    ClassroomListCreateView,
+    ClassroomRetrieveUpdateDestroyView,
+    TeacherListCreateView,
+    TeacherRetrieveUpdateDestroyView,
+    StudentListCreateView,
+    StudentRetrieveUpdateDestroyView,
+)
 
-
-router = DefaultRouter()
-
-api_v1_urls = (router.urls, 'v1')
+app_name = 'apis'
 
 urlpatterns = [
-    path('v1/', include(api_v1_urls))
+    # ── Schools ──────────────────────────────────────────────────
+    path('v1/schools/', SchoolListCreateView.as_view(), name='school-list-create'),
+    path('v1/schools/<int:pk>/', SchoolRetrieveUpdateDestroyView.as_view(), name='school-detail'),
+
+    # ── Classrooms ───────────────────────────────────────────────
+    path('v1/classrooms/', ClassroomListCreateView.as_view(), name='classroom-list-create'),
+    path('v1/classrooms/<int:pk>/', ClassroomRetrieveUpdateDestroyView.as_view(), name='classroom-detail'),
+
+    # ── Teachers ─────────────────────────────────────────────────
+    path('v1/teachers/', TeacherListCreateView.as_view(), name='teacher-list-create'),
+    path('v1/teachers/<int:pk>/', TeacherRetrieveUpdateDestroyView.as_view(), name='teacher-detail'),
+
+    # ── Students ─────────────────────────────────────────────────
+    path('v1/students/', StudentListCreateView.as_view(), name='student-list-create'),
+    path('v1/students/<int:pk>/', StudentRetrieveUpdateDestroyView.as_view(), name='student-detail'),
 ]

@@ -127,7 +127,11 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+4_rest_api/env/
+.DS_Store
 
+db.sqlite3
+4_rest_api/db.sqlite3
 # Spyder project settings
 .spyderproject
 .spyproject

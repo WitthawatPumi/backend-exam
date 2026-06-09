@@ -20,4 +20,17 @@ output = number can not be negative
 class Solution:
 
     def find_tailing_zeroes(self, number: int) -> int | str:
-        pass
+        if number < 0 :
+            return "number can not be negative"
+        count = 0
+        while number >= 5:
+            number //= 5
+            count += number
+        
+        return count
+
+#test
+li = [-1,0,1,2,5,6,7,8,9,0,22,50]
+test = Solution()
+for num in li:
+    print(f"number -> {num} จำนวนศูนย์ที่ออยู่ติดกันหลังสุด {test.find_tailing_zeroes(num)}")

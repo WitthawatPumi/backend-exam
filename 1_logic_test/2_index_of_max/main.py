@@ -20,4 +20,15 @@ output = list can not blank
 class Solution:
 
     def find_max_index(self, numbers: list) -> int | str:
-        pass
+        if not numbers:
+            return "list can not blank"
+    
+        maxindex = 0
+        for i in range(0,len(numbers)):
+            if numbers[i] > numbers[maxindex]:
+                maxindex = i
+        return maxindex
+
+#test
+test = Solution()
+print(test.find_max_index([1,2,3,4,1,6,3,8]))

@@ -20,4 +20,31 @@ output = number can not less than 0
 class Solution:
 
     def number_to_roman(self, number: int) -> str:
-        pass
+        if number < 0:
+            return "number can not less than 0"
+        
+        if number == 0:
+            return "Zero"
+        val = [
+            1000,900,500,400,100,
+            90,50,40,10,9,5,4,1
+        ]
+
+        c = ["M", "CM", "D", "CD",
+        "C", "XC", "L", "XL",
+        "X", "IX", "V", "IV", "I"]
+
+        roman = ""
+        i = 0
+
+        while number > 0:
+            while number >= val[i]:
+                roman += c[i]
+                number -= val[i]
+            i += 1
+        return roman
+    
+#test 
+
+test = Solution()
+print(test.number_to_roman())
